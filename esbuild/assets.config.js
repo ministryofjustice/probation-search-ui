@@ -1,11 +1,10 @@
+const { rm } = require('node:fs/promises')
 const path = require('node:path')
 
 const { copy } = require('esbuild-plugin-copy')
 const { sassPlugin } = require('esbuild-sass-plugin')
-const { clean } = require('esbuild-plugin-clean')
 const manifestPlugin = require('esbuild-plugin-manifest')
 const esbuild = require('esbuild')
-const { glob } = require('glob')
 
 /**
  * Copy additional assets into distribution
@@ -27,7 +26,9 @@ const buildAdditionalAssets = buildConfig => {
  * Build scss and javascript assets
  * @type {BuildStep}
  */
-const buildAssets = buildConfig => {
+const buildAssets = async buildConfig => {
+  await Promise.all(buildConfig.assets.clear.map(directory => rm(directory, { recursive: true, force: true })))
+
   return esbuild.build({
     entryPoints: buildConfig.assets.entryPoints,
     outdir: buildConfig.assets.outDir,
@@ -39,9 +40,6 @@ const buildAssets = buildConfig => {
     external: ['/assets/*'],
     bundle: true,
     plugins: [
-      clean({
-        patterns: glob.sync(buildConfig.assets.clear),
-      }),
       manifestPlugin({
         generate: entries =>
           Object.fromEntries(Object.entries(entries).map(paths => paths.map(p => p.replace(/^dist\//, '/')))),

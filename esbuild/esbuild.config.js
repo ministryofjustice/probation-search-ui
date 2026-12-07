@@ -52,7 +52,7 @@ const buildConfig = {
         to: path.join(cwd, 'dist/assets/images'),
       },
     ],
-    clear: glob.sync([path.join(cwd, 'dist/assets/{css,js}')]),
+    clear: ['css', 'js'].map(directory => path.join(cwd, 'dist/assets', directory)),
   },
 }
 
