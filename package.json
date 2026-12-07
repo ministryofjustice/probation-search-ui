@@ -140,6 +140,7 @@
     "concurrently": "^10.0.7",
     "cypress": "^15.20.0",
     "cypress-multi-reporters": "^2.1.0",
+    "del": "9.0.1",
     "esbuild": "^0.28.2",
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-manifest": "^1.0.5",
