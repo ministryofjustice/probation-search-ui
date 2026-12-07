@@ -1,4 +1,19 @@
+import checkAccessibility from '../support/accessibility'
+
 context('Search', () => {
+  it('meets WCAG 2.2 AA accessibility standards', () => {
+    cy.visit('/search')
+    checkAccessibility()
+  })
+
+  it('meets WCAG 2.2 AA accessibility standards with results', () => {
+    cy.visit('/search')
+    cy.get('#search').type('test')
+    cy.get('button').click()
+    cy.get('#search-results-container').should('contain.text', 'of 2 results.')
+    checkAccessibility()
+  })
+
   it('displays results', () => {
     cy.visit('/search')
     cy.get('#search').type('test')

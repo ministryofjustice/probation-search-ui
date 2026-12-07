@@ -67,6 +67,7 @@ jobs:
         path: |
           integration_tests/videos/
           integration_tests/screenshots/
+          integration_tests/reports/accessibility.html
           coverage/
           test_results/
           ctrf/

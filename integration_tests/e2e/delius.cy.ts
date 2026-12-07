@@ -1,6 +1,25 @@
+import checkAccessibility from '../support/accessibility'
+
 context('Delius search', () => {
   beforeEach(() => {
     cy.visit('/')
+  })
+
+  it('meets WCAG 2.2 AA accessibility standards', () => {
+    cy.visit('/delius/nationalSearch')
+    checkAccessibility()
+  })
+
+  it('meets WCAG 2.2 AA accessibility standards with results', () => {
+    cy.visit('/delius/nationalSearch')
+    cy.get('#search').type('test')
+    cy.get('#search-results-container').should('contain.text', 'A000002')
+    checkAccessibility()
+  })
+
+  it('meets WCAG 2.2 AA accessibility standards on the help page', () => {
+    cy.visit('/delius/nationalSearch/help')
+    checkAccessibility()
   })
 
   it('displays welcome message', () => {
