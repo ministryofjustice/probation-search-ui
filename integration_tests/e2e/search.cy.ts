@@ -3,6 +3,7 @@ import checkAccessibility from '../support/accessibility'
 context('Search', () => {
   it('meets WCAG 2.2 AA accessibility standards', () => {
     cy.visit('/search')
+    cy.get('h1').should('contain.text', 'Find a person on probation')
     checkAccessibility()
   })
 

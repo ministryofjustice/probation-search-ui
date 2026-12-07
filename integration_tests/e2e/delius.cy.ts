@@ -7,6 +7,7 @@ context('Delius search', () => {
 
   it('meets WCAG 2.2 AA accessibility standards', () => {
     cy.visit('/delius/nationalSearch')
+    cy.get('#search-results-container').should('contain.text', 'Find people by using any combination of:')
     checkAccessibility()
   })
 
@@ -19,6 +20,7 @@ context('Delius search', () => {
 
   it('meets WCAG 2.2 AA accessibility standards on the help page', () => {
     cy.visit('/delius/nationalSearch/help')
+    cy.get('h1').should('contain.text', 'Search tips')
     checkAccessibility()
   })
 
