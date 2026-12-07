@@ -115,6 +115,11 @@ npm run int-test
 npm run int-test-ui
 ```
 
+The search and Delius integration tests use axe to check WCAG 2.2 AA accessibility.
+The results are collected in `test_results/accessibility.html`, violations also fail the
+tests and are printed to the console. The report is cleared at the start of each headless
+Cypress run and created once an accessibility check completes.
+
 ### Dependency Checks
 
 The template project has implemented some scheduled checks to ensure that key dependencies are kept up to date.
