@@ -143,8 +143,8 @@
     "cypress": "^15.20.0",
     "cypress-axe": "1.7.0",
     "cypress-multi-reporters": "^2.1.0",
+    "del": "9.0.1",
     "esbuild": "^0.28.2",
-    "esbuild-plugin-clean": "^1.0.1",
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
@@ -161,16 +161,11 @@
     "wiremock": "^3.13.2"
   },
   "overrides": {
-    "cypress-multi-reporters": {
-      "diff": "^8.0.3"
-    },
-    "serialize-javascript": "^7.0.3",
     "@opentelemetry/core": "^2.8.0",
-    "form-data": "^4.0.6",
-    "js-yaml": "^4.2.0",
-    "@eslint/eslintrc": {
-      "brace-expansion": "^1.1.13"
+    "@ministryofjustice/hmpps-azure-telemetry": {
+      "@opentelemetry/instrumentation-http": "^0.222.0"
     },
-    "moment": "^2.30.2"
+    "glob@>=10": "$glob",
+    "minimatch@>=7": "^11.0.10"
   }
 }

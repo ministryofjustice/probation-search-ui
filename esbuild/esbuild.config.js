@@ -7,6 +7,7 @@ const buildAssets = require('./assets.config')
 const buildApp = require('./app.config')
 
 const cwd = process.cwd()
+const assetsOutDir = 'dist/assets'
 
 /**
  * Simple debounce helper
@@ -44,15 +45,15 @@ const buildConfig = {
   },
 
   assets: {
-    outDir: path.join(cwd, 'dist/assets'),
+    outDir: path.join(cwd, assetsOutDir),
     entryPoints: glob.sync([path.join(cwd, 'assets/js/*.js'), path.join(cwd, 'assets/scss/*.scss')]),
     copy: [
       {
         from: path.join(cwd, 'assets/images/**/*'),
-        to: path.join(cwd, 'dist/assets/images'),
+        to: path.join(cwd, assetsOutDir, 'images'),
       },
     ],
-    clear: glob.sync([path.join(cwd, 'dist/assets/{css,js}')]),
+    clear: [`${assetsOutDir}/{css,js}`],
   },
 }
 
