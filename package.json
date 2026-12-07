@@ -140,7 +140,7 @@
     "axe-html-reporter": "2.2.11",
     "chokidar": "^3.6.0",
     "concurrently": "^10.0.7",
-    "cypress": "^15.20.0",
+    "cypress": "^16.5.0",
     "cypress-axe": "1.7.0",
     "cypress-multi-reporters": "^2.1.0",
     "esbuild": "^0.28.2",
