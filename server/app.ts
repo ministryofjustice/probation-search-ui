@@ -2,6 +2,8 @@ import express from 'express'
 
 import createError from 'http-errors'
 
+import { telemetryMiddleware } from '@ministryofjustice/hmpps-azure-telemetry'
+
 import * as Sentry from '@sentry/node'
 import nunjucksSetup from './utils/nunjucksSetup'
 import errorHandler from './errorHandler'
@@ -37,6 +39,7 @@ export default function createApp(services: Services): express.Application {
   app.use(authorisationMiddleware())
   app.use(setUpCsrf())
   app.use(setUpCurrentUser())
+  app.use(telemetryMiddleware.addUserMetadataToTelemetry())
 
   app.use((_req, res, next) => {
     res.locals.sentry = config.sentry
